@@ -239,8 +239,9 @@
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-base font-bold">收支結構分析</h2>
                     <div class="bg-gray-100 dark:bg-ios-cardDarkElevated p-0.5 rounded-lg flex text-xs font-semibold">
-                        <button id="chart-btn-expense" onclick="setChartMode('expense')" class="px-3 py-1 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-xs">支出佔比</button>
-                        <button id="chart-btn-income" onclick="setChartMode('income')" class="px-3 py-1 rounded-md text-gray-500 dark:text-gray-400">收入佔比</button>
+                        <button id="chart-btn-expense" onclick="setChartMode('expense')" class="px-2.5 py-1 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-xs">支出佔比</button>
+                        <button id="chart-btn-income" onclick="setChartMode('income')" class="px-2.5 py-1 rounded-md text-gray-500 dark:text-gray-400">收入佔比</button>
+                        <button id="chart-btn-combined" onclick="setChartMode('combined')" class="px-2.5 py-1 rounded-md text-gray-500 dark:text-gray-400">綜合收支</button>
                     </div>
                 </div>
 
@@ -313,7 +314,7 @@
                                 <i class="ph-bold ph-tag text-xl"></i>
                             </div>
                             <div>
-                                <div class="text-sm font-semibold">管理支出與收入分類</div>
+                                <div class="text-base font-semibold">管理支出與收入分類</div>
                                 <div class="text-xs text-gray-400">因應時境變化，自由新增或刪除收支項目</div>
                             </div>
                         </div>
@@ -473,8 +474,8 @@
             <!-- 抽屜頂部標題列 -->
             <div class="bg-white dark:bg-ios-cardDark px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between shrink-0">
                 <div>
-                    <h3 class="text-base font-bold text-gray-900 dark:text-white">收支分類管理</h3>
-                    <p class="text-[11px] text-gray-400">自由增加或減掉項目，變更即時儲存</p>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">收支分類管理</h3>
+                    <p class="text-xs text-gray-400">自由增加或減掉項目，變更即時儲存</p>
                 </div>
                 <button type="button" onclick="closeCategoryManager()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-ios-cardDarkElevated flex items-center justify-center text-gray-500 dark:text-gray-300 tap-active">
                     <i class="ph-bold ph-x text-base"></i>
@@ -484,10 +485,10 @@
             <!-- 支出 / 收入 分段切換 -->
             <div class="px-5 pt-3 pb-2 bg-white dark:bg-ios-cardDark shrink-0">
                 <div class="bg-gray-100 dark:bg-ios-cardDarkElevated p-1 rounded-xl grid grid-cols-2 gap-1">
-                    <button type="button" id="mgr-tab-expense" onclick="switchManagerType('expense')" class="py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-gray-700 text-ios-red shadow-xs">
+                    <button type="button" id="mgr-tab-expense" onclick="switchManagerType('expense')" class="py-2 rounded-lg text-sm font-bold transition-all bg-white dark:bg-gray-700 text-ios-red shadow-xs">
                         支出分類
                     </button>
-                    <button type="button" id="mgr-tab-income" onclick="switchManagerType('income')" class="py-1.5 rounded-lg text-xs font-bold transition-all text-gray-500 dark:text-gray-400">
+                    <button type="button" id="mgr-tab-income" onclick="switchManagerType('income')" class="py-2 rounded-lg text-sm font-bold transition-all text-gray-500 dark:text-gray-400">
                         收入分類
                     </button>
                 </div>
@@ -498,20 +499,20 @@
                 <!-- 新增分類區塊 -->
                 <div class="bg-white dark:bg-ios-cardDarkElevated/60 rounded-2xl p-4 border border-gray-100 dark:border-gray-800 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-gray-700 dark:text-gray-200">新增自訂項目</span>
-                        <span id="new-cat-preview" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-ios-blue">預覽：🛒 新項目</span>
+                        <span class="text-sm font-bold text-gray-700 dark:text-gray-200">新增自訂項目</span>
+                        <span id="new-cat-preview" class="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-ios-blue">預覽：🛒 新項目</span>
                     </div>
                     
                     <div class="flex space-x-2">
-                        <input type="text" id="new-cat-name" oninput="updateNewCategoryPreview()" maxlength="12" placeholder="輸入名稱 (如: 健身、差餉、花紅)" class="flex-1 bg-gray-50 dark:bg-ios-cardDark border border-gray-200/80 dark:border-gray-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-ios-blue">
-                        <button type="button" onclick="addCustomCategory()" class="px-4 py-2 rounded-xl bg-ios-blue text-white text-xs font-bold shadow-sm tap-active shrink-0">
+                        <input type="text" id="new-cat-name" oninput="updateNewCategoryPreview()" maxlength="12" placeholder="輸入名稱 (如: 健身、差餉、花紅)" class="flex-1 bg-gray-50 dark:bg-ios-cardDark border border-gray-200/80 dark:border-gray-700 rounded-xl px-3 py-2 text-base focus:outline-none focus:border-ios-blue">
+                        <button type="button" onclick="addCustomCategory()" class="px-4 py-2 rounded-xl bg-ios-blue text-white text-sm font-bold shadow-sm tap-active shrink-0">
                             新增
                         </button>
                     </div>
 
                     <!-- 圖示選擇網格 -->
                     <div>
-                        <span class="block text-[11px] text-gray-400 mb-1.5">選擇代表圖示（涵蓋早午晚餐、點心茶飲、宴會、投注派彩及日常開支）：</span>
+                        <span class="block text-xs text-gray-400 mb-1.5">選擇代表圖示（涵蓋早午晚餐、點心茶飲、宴會、投注派彩及日常開支）：</span>
                         <div id="emoji-picker-grid" class="grid grid-cols-8 gap-1.5 max-h-44 overflow-y-auto pr-0.5">
                             <!-- 由 JS 動態渲染圖示選項 -->
                         </div>
@@ -521,8 +522,8 @@
                 <!-- 現有分類清單 -->
                 <div>
                     <div class="flex items-center justify-between mb-2 px-1">
-                        <span class="text-xs font-semibold text-gray-400" id="mgr-list-title">現有支出分類</span>
-                        <button type="button" onclick="confirmResetCategories()" class="text-xs font-semibold text-ios-orange hover:underline">
+                        <span class="text-sm font-semibold text-gray-400" id="mgr-list-title">現有支出分類</span>
+                        <button type="button" onclick="confirmResetCategories()" class="text-sm font-semibold text-ios-orange hover:underline">
                             恢復預設分類
                         </button>
                     </div>
@@ -995,15 +996,15 @@
 
         function setChartMode(mode) {
             state.chartMode = mode;
-            const expBtn = document.getElementById('chart-btn-expense');
-            const incBtn = document.getElementById('chart-btn-income');
-            if (mode === 'expense') {
-                expBtn.className = 'px-3 py-1 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-xs';
-                incBtn.className = 'px-3 py-1 rounded-md text-gray-500 dark:text-gray-400';
-            } else {
-                incBtn.className = 'px-3 py-1 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-xs';
-                expBtn.className = 'px-3 py-1 rounded-md text-gray-500 dark:text-gray-400';
-            }
+            ['expense', 'income', 'combined'].forEach(m => {
+                const btn = document.getElementById(`chart-btn-${m}`);
+                if (!btn) return;
+                if (m === mode) {
+                    btn.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-xs';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-md text-gray-500 dark:text-gray-400';
+                }
+            });
             renderStatsDashboard();
         }
 
@@ -1047,28 +1048,52 @@
             }
 
             // 統計各分類金額
-            const targetTxs = txs.filter(tx => tx.type === state.chartMode);
-            const targetTotal = state.chartMode === 'expense' ? totalExpense : totalIncome;
-            const catMap = {};
+            let sortedCats = [];
 
-            targetTxs.forEach(tx => {
-                const displayCat = getTransactionCategoryDisplay(tx);
-                const groupKey = tx.categoryId + '_' + displayCat.name;
-                if (!catMap[groupKey]) {
-                    catMap[groupKey] = {
-                        ...displayCat,
-                        amount: 0
-                    };
+            if (state.chartMode === 'combined') {
+                const totalCashFlow = totalIncome + totalExpense;
+                if (totalIncome > 0) {
+                    sortedCats.push({
+                        name: '總收入',
+                        emoji: '💰',
+                        color: '#34C759',
+                        amount: totalIncome,
+                        percent: totalCashFlow > 0 ? (totalIncome / totalCashFlow) * 100 : 0
+                    });
                 }
-                catMap[groupKey].amount += tx.amount;
-            });
+                if (totalExpense > 0) {
+                    sortedCats.push({
+                        name: '總支出',
+                        emoji: '💸',
+                        color: '#FF3B30',
+                        amount: totalExpense,
+                        percent: totalCashFlow > 0 ? (totalExpense / totalCashFlow) * 100 : 0
+                    });
+                }
+            } else {
+                const targetTxs = txs.filter(tx => tx.type === state.chartMode);
+                const targetTotal = state.chartMode === 'expense' ? totalExpense : totalIncome;
+                const catMap = {};
 
-            const sortedCats = Object.values(catMap)
-                .map(item => ({
-                    ...item,
-                    percent: targetTotal > 0 ? (item.amount / targetTotal) * 100 : 0
-                }))
-                .sort((a, b) => b.amount - a.amount);
+                targetTxs.forEach(tx => {
+                    const displayCat = getTransactionCategoryDisplay(tx);
+                    const groupKey = tx.categoryId + '_' + displayCat.name;
+                    if (!catMap[groupKey]) {
+                        catMap[groupKey] = {
+                            ...displayCat,
+                            amount: 0
+                        };
+                    }
+                    catMap[groupKey].amount += tx.amount;
+                });
+
+                sortedCats = Object.values(catMap)
+                    .map(item => ({
+                        ...item,
+                        percent: targetTotal > 0 ? (item.amount / targetTotal) * 100 : 0
+                    }))
+                    .sort((a, b) => b.amount - a.amount);
+            }
 
             renderDoughnutChart(sortedCats);
             renderCategoryBreakdown(sortedCats);
@@ -1438,13 +1463,13 @@
             const incBtn = document.getElementById('mgr-tab-income');
 
             if (type === 'expense') {
-                expBtn.className = 'py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-gray-700 text-ios-red shadow-xs';
-                incBtn.className = 'py-1.5 rounded-lg text-xs font-bold transition-all text-gray-500 dark:text-gray-400';
+                expBtn.className = 'py-2 rounded-lg text-sm font-bold transition-all bg-white dark:bg-gray-700 text-ios-red shadow-xs';
+                incBtn.className = 'py-2 rounded-lg text-sm font-bold transition-all text-gray-500 dark:text-gray-400';
                 document.getElementById('mgr-list-title').textContent = `現有支出分類 (${state.categories.expense.length} 項)`;
                 state.selectedNewEmoji = '🛒';
             } else {
-                incBtn.className = 'py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-gray-700 text-ios-green shadow-xs';
-                expBtn.className = 'py-1.5 rounded-lg text-xs font-bold transition-all text-gray-500 dark:text-gray-400';
+                incBtn.className = 'py-2 rounded-lg text-sm font-bold transition-all bg-white dark:bg-gray-700 text-ios-green shadow-xs';
+                expBtn.className = 'py-2 rounded-lg text-sm font-bold transition-all text-gray-500 dark:text-gray-400';
                 document.getElementById('mgr-list-title').textContent = `現有收入分類 (${state.categories.income.length} 項)`;
                 state.selectedNewEmoji = '💰';
             }
@@ -1548,17 +1573,17 @@
             const list = state.categories[state.managerType] || [];
 
             listContainer.innerHTML = list.map((cat, idx) => `
-                <div class="px-4 py-3 flex items-center justify-between">
+                <div class="px-4 py-3.5 flex items-center justify-between">
                     <div class="flex items-center space-x-3">
-                        <span class="w-8 h-8 rounded-full flex items-center justify-center text-base" style="background-color: ${cat.color}22">
+                        <span class="w-10 h-10 rounded-full flex items-center justify-center text-xl" style="background-color: ${cat.color}22">
                             ${cat.emoji}
                         </span>
                         <div>
-                            <div class="text-sm font-bold text-gray-800 dark:text-gray-100">${cat.name}</div>
-                            <div class="text-[11px] text-gray-400">順序 #${idx + 1}</div>
+                            <div class="text-base font-bold text-gray-800 dark:text-gray-100">${cat.name}</div>
+                            <div class="text-xs text-gray-400">順序 #${idx + 1}</div>
                         </div>
                     </div>
-                    <button type="button" onclick="confirmDeleteCategory('${cat.id}', '${cat.name}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-ios-red bg-red-50 dark:bg-red-950/40 hover:bg-red-100 transition tap-active">
+                    <button type="button" onclick="confirmDeleteCategory('${cat.id}', '${cat.name}')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-ios-red bg-red-50 dark:bg-red-950/40 hover:bg-red-100 transition tap-active">
                         減掉
                     </button>
                 </div>
